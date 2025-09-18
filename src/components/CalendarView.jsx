@@ -152,6 +152,7 @@ export const CalendarView = () => {
                   {exam.course_title}
                 </div>
               );
+              
             })}
             {dayExams.length > 2 && (
               <div className="more-exams">

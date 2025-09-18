@@ -41,8 +41,8 @@ export const LoginPage = () => {
             </div>
             <div>
                 <span className = "introduction__5">design by </span>
-                <h5 className = "introduction__6">uzohako favour</h5>
-                <h5 className = "introduction__7"> swd/hnd/f23/0419</h5>
+                <h5 className = "introduction__6">john favour eshiofuneh</h5>
+                <h5 className = "introduction__7"> swd/hnd/f23/0016</h5>
             </div>
         </div>
         <form onSubmit = { handleSubmit } className = "form">

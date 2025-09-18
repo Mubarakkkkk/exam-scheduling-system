@@ -161,7 +161,7 @@ export const AdminPage = () => {
             <div className = "header__nav">
                 <button type = "button" className = "header__btn" onClick = { () => setModal( (bool) => !bool ) }>
                     <span className = "header__plus-icon"><PlusIcon /></span>
-                    Schedule Exam
+                    Schedule Exam  
                 </button>
                 <Link to = "/" className = "header__logout" title = "Log Out" >
                     <span className = "header__arrow-icon"><ArrowBigRightIcon /></span>
