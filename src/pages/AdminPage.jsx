@@ -2,10 +2,12 @@ import { Link, Routes, Route } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { PlusIcon, CircleGauge, CalendarDays, Calendar, List, SquareX, SaveIcon, ArrowBigRightIcon, AlertTriangle } from "lucide-react";
 
+
 import { Dashboard } from '../components/Dashboard';
 import { CalendarView } from '../components/CalendarView';
 import { ListView } from '../components/ListView';
 
+import { formatTime, getSubjectColor } from "../components/lib/utils";
 import rawData from '../components/ui/utils';
 
 export const AdminPage = () => {
@@ -36,21 +38,21 @@ export const AdminPage = () => {
     useEffect(() => {
         const total = scheduleExamDetails.length;
         setTotalExams(total);
-    })
+    }, [scheduleExamDetails])
 
     // 
     useEffect(() => {
         const upComingExam = scheduleExamDetails.filter(upcomig => upcomig.status === 'upcoming');
         const countUpcomingExam = upComingExam.length;
         setUpcomingExams(countUpcomingExam);
-    })
+    }, [scheduleExamDetails])
 
     // Show status on COMPLETED EXAMS
     useEffect(() => {
         let completedExam = scheduleExamDetails.filter(completedExams => completedExams.status === 'completed');
         let countCompletedExam = completedExam.length;
         setCompletedExams(countCompletedExam);
-    })
+    }, [scheduleExamDetails])
     
 
     // Load data from localStorage on component mount
@@ -73,6 +75,7 @@ export const AdminPage = () => {
         const status = 'upcoming'
         const examDate = new Date(examDetails.exam_date);
         const today = new Date();
+        const ampm = formatTime(examDetails.start_time);
 
         if(
             !examDetails.course_title ||
@@ -95,12 +98,124 @@ export const AdminPage = () => {
         }
 
         // handle conflict function
-        if(handleConflict()) {
+        else if(handleConflict()) {
             return;
         }
+
+        else if(examDetails.class_level === 'HNDIFT' && examDetails.department === 'NCC') {
+            const validCourse = rawData[0].HND1_NCC_CC.find( (cc) => cc.value === examDetails.course_code);
+            if(validCourse) {
+                submitScheduleExam(examId, ampm, status)
+                return;
+            }
+            else if(!validCourse) {
+                alert('This course does not assigned to the is level');
+                return;
+            }
+        }
+        else if(examDetails.class_level === 'HNDIIFT' && examDetails.department === 'NCC') {
+            const validCourse = rawData[0].HND2_NCC_CC.find( (cc) => cc.value === examDetails.course_code);
+            if(validCourse) {
+                submitScheduleExam(examId, ampm, status)
+                return;
+            }
+            else if(!validCourse) {
+                alert('This course does not assigned to the is level');
+                return;
+            }
+        }
+        else if(examDetails.class_level === 'HNDIFT' && examDetails.department === 'SWD') {
+            const validCourse = rawData[0].HND1_SWD_CC.find( (cc) => cc.value === examDetails.course_code);
+            if(validCourse) {
+                submitScheduleExam(examId, ampm, status)
+                return;
+            }
+            else if(!validCourse) {
+                alert('This course does not assigned to the is level');
+                return;
+            }
+        }
+        else if(examDetails.class_level === 'HNDIIFT' && examDetails.department === 'SWD') {
+            const validCourse = rawData[0].HND2_SWD_CC.find( (cc) => cc.value === examDetails.course_code);
+            if(validCourse) {
+                submitScheduleExam(examId, ampm, status)
+                return;
+            }
+            else if(!validCourse) {
+                alert('This course does not assigned to the is level');
+                return;
+            }
+        }
+        else if(examDetails.class_level === 'HNDIFT' && examDetails.department === 'CYS') {
+            const validCourse = rawData[0].HND1_CYS_CC.find( (cc) => cc.value === examDetails.course_code);
+            if(validCourse) {
+                submitScheduleExam(examId, ampm, status)
+                return;
+            }
+            else if(!validCourse) {
+                alert('This course does not assigned to the is level');
+                return;
+            }
+        }
+        else if(examDetails.class_level === 'HNDIIFT' && examDetails.department === 'CYS') {
+            const validCourse = rawData[0].HND2_CYS_CC.find( (cc) => cc.value === examDetails.course_code);
+            if(validCourse) {
+                submitScheduleExam(examId, ampm, status)
+                return;
+            }
+            else if(!validCourse) {
+                alert('This course does not assigned to the is level');
+                return;
+            }
+        }
+        else if(examDetails.class_level === 'HNDIFT' && examDetails.department === 'AIT') {
+            const validCourse = rawData[0].HND1_AIT_CC.find( (cc) => cc.value === examDetails.course_code);
+            if(validCourse) {
+                submitScheduleExam(examId, ampm, status)
+                return;
+            }
+            else if(!validCourse) {
+                alert('This course does not assigned to the is level');
+                return;
+            }
+        }
+        else if(examDetails.class_level === 'HNDIIFT' && examDetails.department === 'AIT') {
+            const validCourse = rawData[0].HND2_AIT_CC.find( (cc) => cc.value === examDetails.course_code);
+            if(validCourse) {
+                submitScheduleExam(examId, ampm, status)
+                return;
+            }
+            else if(!validCourse) {
+                alert('This course does not assigned to the is level');
+                return;
+            }
+        }
+        else if( (examDetails.class_level === 'NDIFT' && examDetails.department === 'COM') || (examDetails.class_level === 'NDIPT' && examDetails.department === 'COM') ) {
+            const validCourse = rawData[0].ND1_COM_CC.find( (cc) => cc.value === examDetails.course_code);
+            if(validCourse) {
+                submitScheduleExam(examId, ampm, status)
+                return;
+            }
+            else if(!validCourse) {
+                alert('This course does not assigned to the is level');
+                return;
+            }
+        }
+        else if( (examDetails.class_level === 'NDIIFT' && examDetails.department === 'COM') || (examDetails.class_level === 'NDIIPT' && examDetails.department === 'COM') ) {
+            const validCourse = rawData[0].ND2_COM_CC.find( (cc) => cc.value === examDetails.course_code);
+            if(validCourse) {
+                submitScheduleExam(examId, ampm, status)
+                return;
+            }
+            else if(!validCourse) {
+                alert('This course does not assigned to the is level');
+                return;
+            }
+        }
         
-       
-           
+    }
+
+    const submitScheduleExam = (examId, ampm, status) => {
         const saveExam = {
             exam_id: examId,
             course_title: examDetails.course_title,
@@ -109,18 +224,21 @@ export const AdminPage = () => {
             department: examDetails.department,
             exam_date: examDetails.exam_date,
             venue: examDetails.venue,
-            duration: examDetails.duration + ' minutes',
-            start_time: examDetails.start_time,
+            duration: examDetails.duration,
+            start_time: ampm,
             lecturer: examDetails.lecturer,
             additional_notes: examDetails.additional_notes,
             status
         }
 
         // add new exam to the array
-        scheduleExamDetails.push(saveExam);
+        //scheduleExamDetails.push(saveExam);
+        const updatedExams = [...scheduleExamDetails, saveExam];
+        setScheduleExamDetails(updatedExams);
+        localStorage.setItem('schedule_exam', JSON.stringify(updatedExams));
         // 
-        localStorage.setItem('schedule_exam', JSON.stringify(scheduleExamDetails)) ?? [];
-       
+        //localStorage.setItem('schedule_exam', JSON.stringify(scheduleExamDetails)) ?? [];
+    
         // Reset form after submission 
         setExamDetails(
             {
@@ -138,18 +256,37 @@ export const AdminPage = () => {
         )
 
         alert('Exam scheduled successfully');
+         
     }
 
     // handle conflict
+    // const handleConflict = () => {
+    //     const examVenue = scheduleExamDetails.find( (examIdVenue) => examIdVenue.venue === examDetails.venue );
+    //     if(examVenue) {
+    //         alert('Sorry... there is VENUE conflict');
+    //         return;
+    //     }
+    // }
     const handleConflict = () => {
-        const examVenue = scheduleExamDetails.find( (examIdVenue) => examIdVenue.venue === examDetails.venue );
-        if(examVenue) {
-            alert('Sorry... there is VENUE conflict');
-            return;
+        const conflict = scheduleExamDetails.find(exam => 
+            exam.venue === examDetails.venue && exam.exam_date === examDetails.exam_date && exam.start_time === examDetails.start_time
+        );
+
+        if (conflict) {
+            alert(`Venue conflict detected with ${conflict.course_code} on ${conflict.exam_date} at ${conflict.start_time}`);
+            return true;
+        }
+
+        const lecturerConflict = scheduleExamDetails.find(exam =>
+            exam.lecturer === examDetails.lecturer && exam.exam_date === examDetails.exam_date && exam.start_time === examDetails.start_time
+        );
+
+        if (lecturerConflict) {
+            alert(`Lecturer conflict detected for ${lecturerConflict.lecturer}`);
+            return true;
         }
     }
-
-    //localStorage.removeItem('schedule_exam');
+    
   return (
     <div className = "admin">
         <header className = "header">
@@ -225,13 +362,13 @@ export const AdminPage = () => {
                     <div className = "modal__wrapper">
                         <div className = "modal__group">
                             <label htmlFor="" className = "modal__label">Course Title</label>
-                            <input type="text" name="course_title" className = "modal__input" onChange = {handleChange} value = {examDetails.course_title} placeholder = "Enter course title" />
+                            <input type="text" name="course_title" className = "modal__input modal__input--capitalize " onChange = {handleChange} value = {examDetails.course_title} placeholder = "Enter course title" />
                         </div>
                     </div>
                     <div className = "modal__wrapper">
                         <div className = "modal__group">
                             <label htmlFor="" className = "modal__label">Course Code</label>
-                            <input type="text" name="course_code" className = "modal__input" onChange = {handleChange} value = {examDetails.course_code} placeholder = "Enter course code" />
+                            <input type="text" name="course_code" className = "modal__input modal__input--capitalize" onChange = {handleChange} value = {examDetails.course_code} placeholder = "Enter course code" />
                         </div>
                     </div>
                     <div className = "modal__wrapper">
@@ -250,7 +387,7 @@ export const AdminPage = () => {
                         <div className = "modal__group">
                             <label htmlFor="" className = "modal__label">Department</label>
                             <select name="department" className = "modal__input" onChange = {handleChange} value = {examDetails.department}>
-                                <option value="" className = "modal__op-placeholder" selected = "selected">Choose Department</option>
+                                <option value="" className = "modal__op-placeholder" disabled>Choose Department</option>
                                 {
                                     rawData.length > 0 &&
                                     Object.keys(rawData[0].dpt).map((key, value) => (

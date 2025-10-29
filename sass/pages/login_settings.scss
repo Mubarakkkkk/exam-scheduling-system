@@ -1,11 +1,14 @@
 @use '../abstracts/variables.scss' as *;
+//@use '../abstracts/mixins.scss' as *;
 
 .login {
    display: flex;
    align-items: center;
-   gap: 3rem;
+   justify-content: space-between;
+   gap: 1rem;
+   flex-wrap: wrap;
 
     padding: 3rem;
-    height: 100vh;
+    min-height: 100vh;
     background: linear-gradient(120deg, $primary-color 60%, $primary-color-2);
 }

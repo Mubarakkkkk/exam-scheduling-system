@@ -1,7 +1,9 @@
 import { LoginPage } from './pages/LoginPage';
 import { AdminPage } from './pages/AdminPage';
 import { StudentPage } from './pages/StudentPage';
-import { ScheduleExam } from './components/ScheduleExam';
+import { Staff } from './pages/Staff';
+
+
 
 import { Routes, Route } from 'react-router-dom';
 
@@ -14,6 +16,7 @@ function App() {
         <Route path = "/" element = { <LoginPage /> } />
         <Route path = "/admin/*" element = { <AdminPage /> } />
         <Route path = "/student/*" element = { <StudentPage /> } />
+        <Route path = "/staff"  element = { <Staff/> } />
       </Routes>
     </>
   )

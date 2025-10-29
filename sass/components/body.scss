@@ -1,16 +1,21 @@
 @use '../abstracts/variables.scss' as *;
+@use '../abstracts/mixins' as *;
 
 
 .body {
     padding: 3rem;
     padding-top: 7rem;
-    
     background-color: $light-color;
+    min-height: 100vh;
 
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 1rem;
+
+    @include respond(phone) {
+        padding-top: 9rem;
+    }
 
 
     &__sidebar {

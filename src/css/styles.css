@@ -11,6 +11,11 @@ html {
   font-family: "Inter", sans-serif;
   line-height: 1;
 }
+@media (max-width: 600px) {
+  html {
+    font-size: 50%;
+  }
+}
 
 .m-t-big {
   margin-top: 3.5rem;
@@ -42,10 +47,16 @@ html {
   padding: 3rem;
   padding-top: 7rem;
   background-color: #faf8f8;
+  min-height: 100vh;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 1rem;
+}
+@media (max-width: 600px) {
+  .body {
+    padding-top: 9rem;
+  }
 }
 .body__sidebar {
   border: 1px solid #CCCCCC;
@@ -313,11 +324,22 @@ html {
 .dashboard__heading {
   color: rgba(20, 18, 18, 0.9647058824);
 }
+@media (max-width: 600px) {
+  .dashboard__heading {
+    text-align: center;
+  }
+}
 .dashboard__wrapper {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+}
+@media (max-width: 600px) {
+  .dashboard__wrapper {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
 }
 .dashboard__box {
   border: 1px solid #CCCCCC;
@@ -327,6 +349,11 @@ html {
   display: flex;
   align-items: center;
   gap: 1rem;
+}
+@media (max-width: 600px) {
+  .dashboard__box {
+    width: 100%;
+  }
 }
 .dashboard__icon {
   width: 4rem;
@@ -363,11 +390,38 @@ html {
 .student-exam-list__heading {
   color: rgba(20, 18, 18, 0.9647058824);
 }
+@media (max-width: 600px) {
+  .student-exam-list__heading {
+    text-align: center;
+  }
+}
+.student-exam-list__selection-box {
+  margin-top: 2rem;
+  display: flex;
+  gap: 1rem;
+}
+.student-exam-list__selection {
+  padding: 0.3rem 1rem;
+  font-size: 1.2rem;
+  color: rgba(20, 18, 18, 0.9647058824);
+  cursor: pointer;
+  font-weight: 500;
+  border: 1px solid #CCCCCC;
+  border-radius: 0.1rem;
+}
+.student-exam-list__selection:focus {
+  outline: none;
+}
 .student-exam-list__table {
   width: 100%;
   border: 1px solid #CCCCCC;
   box-shadow: 0 3px 5px rgba(37, 46, 48, 0.2);
   border-radius: 1rem;
+}
+@media (max-width: 600px) {
+  .student-exam-list__table {
+    overflow-x: auto;
+  }
 }
 .student-exam-list__header {
   font-size: 1.1rem;
@@ -410,6 +464,11 @@ html {
 
 .exam-list__heading {
   color: rgba(20, 18, 18, 0.9647058824);
+}
+@media (max-width: 600px) {
+  .exam-list__heading {
+    text-align: center;
+  }
 }
 .exam-list__table {
   width: 100%;
@@ -497,7 +556,7 @@ html {
   background-color: #FFFFFF;
   border-radius: 1.5rem;
   padding: 4rem 2.5rem;
-  flex: 1 1 50%;
+  flex: 1 1 49%;
 }
 .form__heading-primary {
   color: rgba(20, 18, 18, 0.9647058824);
@@ -559,12 +618,24 @@ html {
   justify-content: space-between;
   align-items: center;
 }
+@media (max-width: 600px) {
+  .header {
+    padding: 1rem 1rem;
+  }
+}
 .header__title {
   display: flex;
   align-items: center;
   gap: 1.2rem;
   font-size: 2rem;
   font-weight: 500;
+}
+@media (max-width: 600px) {
+  .header__title {
+    font-size: 1.5rem;
+    font-weight: 500;
+    gap: 1rem;
+  }
 }
 .header__name {
   color: #1347b6;
@@ -642,7 +713,7 @@ html {
 }
 
 .introduction {
-  flex: 1 1 50%;
+  flex: 1 1 49%;
   text-align: center;
 }
 .introduction > * {
@@ -653,9 +724,21 @@ html {
   margin-bottom: 1rem;
   font-size: 2rem;
 }
+@media (max-width: 600px) {
+  .introduction__1 {
+    font-size: 1.8rem;
+    margin-bottom: 0.8rem;
+  }
+}
 .introduction__2 {
   font-size: 2.5rem;
   font-weight: 800;
+}
+@media (max-width: 600px) {
+  .introduction__2 {
+    font-size: 2rem;
+    font-weight: 600;
+  }
 }
 .introduction__3 {
   display: inline-block;
@@ -680,6 +763,16 @@ html {
   font-weight: 800;
 }
 .introduction__7 {
+  font-size: 2rem;
+  font-weight: 800;
+}
+.introduction__8 {
+  display: inline-block;
+  margin-top: 3rem;
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+.introduction__9 {
   font-size: 2rem;
   font-weight: 800;
 }
@@ -1122,13 +1215,125 @@ html {
   width: 15rem;
 }
 
+.admin {
+  height: 100vh;
+  background-color: orangered;
+}
+
 .login {
   display: flex;
   align-items: center;
-  gap: 3rem;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
   padding: 3rem;
-  height: 100vh;
+  min-height: 100vh;
   background: linear-gradient(120deg, #1347b6 60%, #cc4a78);
+}
+
+.staff {
+  padding: 3rem;
+  padding-top: 7rem;
+  background-color: #faf8f8;
+  min-height: 100vh;
+  min-width: 100%;
+}
+.staff__form {
+  width: 100%;
+  max-width: 30rem;
+  padding: 3rem;
+  background-color: #FFFFFF;
+  box-shadow: 0 3px 5px rgba(37, 46, 48, 0.2);
+}
+@media (max-width: 600px) {
+  .staff__form {
+    max-width: 100%;
+  }
+}
+.staff__h3 {
+  text-align: center;
+  font-size: 1.3rem;
+}
+.staff__details {
+  margin-top: 1.5rem;
+}
+.staff__label {
+  display: inline-block;
+  font-size: 1.5rem;
+  margin-bottom: 0.6rem;
+  color: rgba(65, 61, 61, 0.9647058824);
+}
+.staff__select {
+  width: 100%;
+  padding: 1rem 0;
+  color: rgba(20, 18, 18, 0.9647058824);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1.3rem;
+}
+.staff__select:focus {
+  outline: none;
+}
+.staff__by-2 {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.staff__supervision-record {
+  background-color: #FFFFFF;
+  box-shadow: 0 3px 5px rgba(37, 46, 48, 0.2);
+  padding: 3rem;
+}
+@media (max-width: 600px) {
+  .staff__supervision-record {
+    padding: 1rem;
+    overflow-x: auto;
+  }
+  .staff__supervision-record::-webkit-scrollbar {
+    width: 0.3rem;
+  }
+  .staff__supervision-record::-webkit-scrollbar-track {
+    background-color: #faf8f8;
+  }
+}
+.staff__name {
+  font-size: 2rem;
+  margin-bottom: 2rem;
+}
+@media (max-width: 600px) {
+  .staff__name {
+    font-size: 1.2rem;
+  }
+}
+.staff__row {
+  display: grid;
+  grid-template-columns: 2fr 2fr 1fr 2fr 1fr 1fr 1fr 1fr;
+  align-items: center;
+}
+@media (max-width: 600px) {
+  .staff__row {
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr;
+    gap: 0.3rem;
+  }
+}
+.staff__row--head {
+  font-size: 1.7rem;
+  margin-bottom: 1rem;
+  color: rgba(20, 18, 18, 0.9647058824);
+}
+@media (max-width: 600px) {
+  .staff__row--head {
+    font-size: 1.3rem;
+  }
+}
+.staff__row--data {
+  font-size: 1.3rem;
+  color: rgba(65, 61, 61, 0.9647058824);
+}
+@media (max-width: 600px) {
+  .staff__row--data {
+    font-size: 1rem;
+  }
 }
 
 /*# sourceMappingURL=styles.css.map */

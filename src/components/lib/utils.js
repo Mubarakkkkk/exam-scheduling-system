@@ -22,6 +22,7 @@ export function formatTime(timeString) {
   return `${displayHour}:${minutes} ${ampm}`;
 }
 
+
 export function addHoursToTime(timeString, hoursToAdd) {
   const [hours, minutes] = timeString.split(':').map(Number);
   const totalMinutes = hours * 60 + minutes + (hoursToAdd * 60);

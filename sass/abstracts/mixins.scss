@@ -1,0 +1,17 @@
+// Breakpoints
+// Phone => 600px
+// Tab Portratit => 900px
+// Tab Landscape => 1200px
+// Big Screen => 1200px above
+
+@mixin respond($breakpoint) {
+    @if($breakpoint == phone) {
+        @media(max-width: 600px) { @content }
+    }
+    @if($breakpoint == tab-port) {
+        @media(max-width: 900px) { @content }
+    }
+    @if($breakpoint == tab-land) {
+        @media(max-width: 1200px) { @content }
+    }
+}

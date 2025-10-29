@@ -24,6 +24,9 @@ export const LoginPage = () => {
         else if (username === "student" && password === '123') {
             navigateTo("/student");
         }
+        else if (username === "staff" && password === '123') {
+            navigateTo("/staff");
+        }
     }
 
   return (
@@ -43,6 +46,10 @@ export const LoginPage = () => {
                 <span className = "introduction__5">design by </span>
                 <h5 className = "introduction__6">john favour eshiofuneh</h5>
                 <h5 className = "introduction__7"> swd/hnd/f23/0016</h5>
+            </div>
+            <div>
+                <span className = "introduction__8">Supervised By</span>
+                <h5 className = "introduction__9">MR JIMOH H.O</h5>
             </div>
         </div>
         <form onSubmit = { handleSubmit } className = "form">

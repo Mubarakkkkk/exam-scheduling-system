@@ -1,13 +1,39 @@
 @use '../abstracts/variables.scss' as *;
+@use '../abstracts/mixins.scss' as *;
 
 .student-exam-list {
     
     &__heading {
         color: $black-fade-big-color;
+
+        @include respond(phone) {
+            text-align: center;
+        }
     }
 
     &__wrapper {
 
+    }
+
+    &__selection-box {
+        margin-top: 2rem;
+       
+        display: flex;
+        gap: 1rem;
+    }
+
+    &__selection {
+        padding: .3rem 1rem;
+        font-size: 1.2rem;
+        color: $black-fade-big-color;
+        cursor: pointer;
+        font-weight: 500;
+        border: 1px solid $border-color;
+        border-radius: .1rem;
+
+        &:focus {
+            outline: none;
+        }
     }
 
     &__table {
@@ -15,6 +41,10 @@
         border: 1px solid $border-color;
         box-shadow: $box-shadow;
         border-radius: 1rem;
+
+        @include respond(phone) {
+            overflow-x: auto ;
+        }
     }
 
     &__header {

@@ -1,7 +1,8 @@
 @use '../abstracts/variables.scss' as *;
+@use '../abstracts/mixins.scss' as *;
 
 .introduction {
-    flex: 1 1 50%;
+    flex: 1 1 49%;
 
 
     text-align: center;
@@ -10,16 +11,25 @@
     & > * {
         text-transform: uppercase;
         color: $light-color-3;
-       
     }
 
     &__1 {
         margin-bottom: 1rem;
         font-size: 2rem;
+
+        @include respond(phone) {
+            font-size: 1.8rem;
+            margin-bottom: .8rem;
+        }
     }
     &__2 {
         font-size: 2.5rem;
         font-weight: 800;
+
+        @include respond(phone) {
+            font-size: 2rem;
+           font-weight: 600;
+        }
     }
     &__3 {
         display: inline-block;
@@ -45,6 +55,18 @@
     }
     &__7 {
         
+        font-size: 2rem;
+        font-weight: 800;
+    }
+
+    &__8 {
+        display: inline-block;
+        margin-top: 3rem;
+        font-size: 1.5rem;
+        font-weight: 800;
+    }
+
+    &__9 {
         font-size: 2rem;
         font-weight: 800;
     }
