@@ -1,5 +1,5 @@
 @use '../abstracts/variables.scss' as *;
-
+@use '../abstracts/mixins.scss' as *;
 .notification {
     position: absolute;
     top: 4.5rem; right: 7rem;
@@ -128,26 +128,51 @@
     &__comp {
         top: 10rem; right: 35rem;
         animation: comp .3s ease-out;
+
+        @include respond(phone) {
+            top: 45rem; right: 7rem;
+            width: auto;
+        }
     }
 
     &__swd {
         top: 17rem; right: 35rem;
         animation: swd .3s ease-out;
+
+        @include respond(phone) {
+            top: 45rem; right: 7rem;
+            width: auto;
+        }
     }
 
     &__ait {
         top: 23rem; right: 35rem;
         animation: ait .3s ease-out;
+
+        @include respond(phone) {
+            top: 45rem; right: 7rem;
+            width: auto;
+        }
     }
 
     &__ncc {
         top: 30rem; right: 35rem;
         animation: ncc .3s ease-out;
+
+        @include respond(phone) {
+            top: 45rem; right: 7rem;
+            width: auto;
+        }
     }
 
     &__cys {
         top: 37rem; right: 35rem;
         animation: cys .3s ease-out;
+
+        @include respond(phone) {
+            top: 45rem; right: 7rem;
+            width: auto;
+        }
     }
 }
 

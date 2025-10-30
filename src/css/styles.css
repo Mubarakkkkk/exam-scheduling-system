@@ -840,8 +840,13 @@ html {
 .modal__wrapper {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
   gap: 1rem;
+}
+@media (max-width: 600px) {
+  .modal__wrapper {
+    flex-wrap: wrap;
+  }
 }
 .modal__group {
   margin-bottom: 1.2rem;
@@ -853,6 +858,11 @@ html {
   color: rgba(65, 61, 61, 0.9647058824);
   margin-bottom: 0.7rem;
 }
+@media (max-width: 600px) {
+  .modal__label {
+    font-size: 1.2rem;
+  }
+}
 .modal__input {
   width: 100%;
   border-radius: 0.5rem;
@@ -862,6 +872,11 @@ html {
   color: rgba(20, 18, 18, 0.9647058824);
   font-size: 1.6rem;
   resize: none;
+}
+@media (max-width: 600px) {
+  .modal__input {
+    font-size: 1.4rem;
+  }
 }
 .modal__input:focus {
   outline: 0;
@@ -889,6 +904,12 @@ html {
   align-items: center;
   gap: 0.6rem;
 }
+@media (max-width: 600px) {
+  .modal__btn-schedule {
+    font-size: 1.2rem;
+    width: 12rem;
+  }
+}
 .modal__btn-schedule:hover {
   background-color: #1347b6;
 }
@@ -904,6 +925,12 @@ html {
   font-size: 1.6rem;
   width: 15rem;
 }
+@media (max-width: 600px) {
+  .modal__btn-cancel {
+    font-size: 1.2rem;
+    width: 12rem;
+  }
+}
 .modal__btn-cancel:hover {
   background-color: #f11330;
 }
@@ -918,6 +945,12 @@ html {
   text-align: center;
   font-size: 1.6rem;
   width: 15rem;
+}
+@media (max-width: 600px) {
+  .modal__btn-conflict {
+    font-size: 1.2rem;
+    width: 12rem;
+  }
 }
 
 .notification {
@@ -1025,25 +1058,60 @@ html {
   right: 35rem;
   animation: comp 0.3s ease-out;
 }
+@media (max-width: 600px) {
+  .notification__comp {
+    top: 45rem;
+    right: 7rem;
+    width: auto;
+  }
+}
 .notification__swd {
   top: 17rem;
   right: 35rem;
   animation: swd 0.3s ease-out;
+}
+@media (max-width: 600px) {
+  .notification__swd {
+    top: 45rem;
+    right: 7rem;
+    width: auto;
+  }
 }
 .notification__ait {
   top: 23rem;
   right: 35rem;
   animation: ait 0.3s ease-out;
 }
+@media (max-width: 600px) {
+  .notification__ait {
+    top: 45rem;
+    right: 7rem;
+    width: auto;
+  }
+}
 .notification__ncc {
   top: 30rem;
   right: 35rem;
   animation: ncc 0.3s ease-out;
 }
+@media (max-width: 600px) {
+  .notification__ncc {
+    top: 45rem;
+    right: 7rem;
+    width: auto;
+  }
+}
 .notification__cys {
   top: 37rem;
   right: 35rem;
   animation: cys 0.3s ease-out;
+}
+@media (max-width: 600px) {
+  .notification__cys {
+    top: 45rem;
+    right: 7rem;
+    width: auto;
+  }
 }
 
 @keyframes comp {

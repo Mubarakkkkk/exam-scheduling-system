@@ -49,7 +49,7 @@ export const LoginPage = () => {
             </div>
             <div>
                 <span className = "introduction__8">Supervised By</span>
-                <h5 className = "introduction__9">MR JIMOH H.O</h5>
+                <h5 className = "introduction__9">MR JIMOH I.A</h5>
             </div>
         </div>
         <form onSubmit = { handleSubmit } className = "form">
