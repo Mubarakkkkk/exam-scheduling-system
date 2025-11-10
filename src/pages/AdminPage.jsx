@@ -98,6 +98,11 @@ export const AdminPage = () => {
             return;
         }
 
+        // handle conflict function
+        else if(handleConflict()) {
+            return;
+        }
+
         else if(examDetails.class_level === 'HNDIFT' && examDetails.department === 'NCC') {
             const validCourse = rawData[0].HND1_NCC_CC.find( (cc) => cc.value === examDetails.course_code);
             if(validCourse) {
@@ -207,11 +212,6 @@ export const AdminPage = () => {
                 alert('This course does not assigned to the is level');
                 return;
             }
-        }
-
-        // handle conflict function
-        else if(handleConflict()) {
-            return;
         }
     }
 
