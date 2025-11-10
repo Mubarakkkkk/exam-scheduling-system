@@ -2,7 +2,7 @@ import React from 'react'
 import { useState, useEffect } from "react";
 
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
-import { formatTime, getSubjectColor } from "./lib/utils";
+import { formatTime, getSubjectColor, formatDate } from "./lib/utils";
 import { EditIcon, DeleteIcon, SquareX, SaveIcon } from "lucide-react";
 //import { formatTime } from "./lib/utils";
 
@@ -95,7 +95,8 @@ export const CalendarView = () => {
   };
 
   const getExamsForDate = (day) => {
-    const dateString = `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+    //const dateString = `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+    const dateString = `${String(day).padStart(2, "0")}-${String(month + 1).padStart(2, "0")}-${year}`;
     return getScheduleExam.filter((exam) => exam.exam_date === dateString);
   };
 
