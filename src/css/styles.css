@@ -1378,6 +1378,10 @@ html {
   grid-template-columns: 2fr 2fr 1fr 2fr 1fr 1fr 1fr 1fr;
   align-items: center;
 }
+.staff__row:not(:last-child) {
+  border-bottom: 1px solid #e6dbdb;
+  margin: 1rem 0;
+}
 @media (max-width: 600px) {
   .staff__row {
     grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr;
@@ -1388,6 +1392,7 @@ html {
   font-size: 1.7rem;
   margin-bottom: 1rem;
   color: rgba(20, 18, 18, 0.9647058824);
+  padding-bottom: 1rem;
 }
 @media (max-width: 600px) {
   .staff__row--head {

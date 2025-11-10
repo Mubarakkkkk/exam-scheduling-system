@@ -7,7 +7,7 @@ import { Dashboard } from '../components/Dashboard';
 import { CalendarView } from '../components/CalendarView';
 import { ListView } from '../components/ListView';
 
-import { formatTime, getSubjectColor } from "../components/lib/utils";
+import { formatTime, getSubjectColor, formatDate } from "../components/lib/utils";
 import rawData from '../components/ui/utils';
 
 export const AdminPage = () => {
@@ -73,8 +73,9 @@ export const AdminPage = () => {
         // Generate unique ID
         let examId = scheduleExamDetails.length ? scheduleExamDetails[scheduleExamDetails.length - 1].exam_id + 1 : 1;
         const status = 'upcoming'
-        const examDate = new Date(examDetails.exam_date);
-        const today = new Date();
+        //const examDate = new Date(examDetails.exam_date);
+        const examDate = formatDate(examDetails.exam_date);
+        const today = formatDate(new Date());
         const ampm = formatTime(examDetails.start_time);
 
         if(
@@ -92,21 +93,16 @@ export const AdminPage = () => {
             alert('All fields must be filled');
             return;
         }
-        else if (examDate.getDate() === today.getDate() - 1) {
+        else if (examDate === today - 1) {
             alert('Sorry you can not have exam to the previous day');
-            return;
-        }
-
-        // handle conflict function
-        else if(handleConflict()) {
             return;
         }
 
         else if(examDetails.class_level === 'HNDIFT' && examDetails.department === 'NCC') {
             const validCourse = rawData[0].HND1_NCC_CC.find( (cc) => cc.value === examDetails.course_code);
             if(validCourse) {
-                submitScheduleExam(examId, ampm, status)
-                return;
+                submitScheduleExam(examId, ampm, status, examDate)
+                return true; 
             }
             else if(!validCourse) {
                 alert('This course does not assigned to the is level');
@@ -116,30 +112,30 @@ export const AdminPage = () => {
         else if(examDetails.class_level === 'HNDIIFT' && examDetails.department === 'NCC') {
             const validCourse = rawData[0].HND2_NCC_CC.find( (cc) => cc.value === examDetails.course_code);
             if(validCourse) {
-                submitScheduleExam(examId, ampm, status)
-                return;
+                submitScheduleExam(examId, ampm, status, examDate)
+                return true;
             }
             else if(!validCourse) {
                 alert('This course does not assigned to the is level');
-                return;
+                return ;
             }
         }
         else if(examDetails.class_level === 'HNDIFT' && examDetails.department === 'SWD') {
             const validCourse = rawData[0].HND1_SWD_CC.find( (cc) => cc.value === examDetails.course_code);
             if(validCourse) {
-                submitScheduleExam(examId, ampm, status)
-                return;
+                submitScheduleExam(examId, ampm, status, examDate)
+                return true;
             }
             else if(!validCourse) {
                 alert('This course does not assigned to the is level');
-                return;
+                return ;
             }
         }
         else if(examDetails.class_level === 'HNDIIFT' && examDetails.department === 'SWD') {
             const validCourse = rawData[0].HND2_SWD_CC.find( (cc) => cc.value === examDetails.course_code);
             if(validCourse) {
-                submitScheduleExam(examId, ampm, status)
-                return;
+                submitScheduleExam(examId, ampm, status, examDate)
+                return true;
             }
             else if(!validCourse) {
                 alert('This course does not assigned to the is level');
@@ -149,8 +145,8 @@ export const AdminPage = () => {
         else if(examDetails.class_level === 'HNDIFT' && examDetails.department === 'CYS') {
             const validCourse = rawData[0].HND1_CYS_CC.find( (cc) => cc.value === examDetails.course_code);
             if(validCourse) {
-                submitScheduleExam(examId, ampm, status)
-                return;
+                submitScheduleExam(examId, ampm, status, examDate)
+                return true;
             }
             else if(!validCourse) {
                 alert('This course does not assigned to the is level');
@@ -160,8 +156,8 @@ export const AdminPage = () => {
         else if(examDetails.class_level === 'HNDIIFT' && examDetails.department === 'CYS') {
             const validCourse = rawData[0].HND2_CYS_CC.find( (cc) => cc.value === examDetails.course_code);
             if(validCourse) {
-                submitScheduleExam(examId, ampm, status)
-                return;
+                submitScheduleExam(examId, ampm, status, examDate)
+                return true;
             }
             else if(!validCourse) {
                 alert('This course does not assigned to the is level');
@@ -171,8 +167,8 @@ export const AdminPage = () => {
         else if(examDetails.class_level === 'HNDIFT' && examDetails.department === 'AIT') {
             const validCourse = rawData[0].HND1_AIT_CC.find( (cc) => cc.value === examDetails.course_code);
             if(validCourse) {
-                submitScheduleExam(examId, ampm, status)
-                return;
+                submitScheduleExam(examId, ampm, status, examDate)
+                return true;
             }
             else if(!validCourse) {
                 alert('This course does not assigned to the is level');
@@ -182,8 +178,8 @@ export const AdminPage = () => {
         else if(examDetails.class_level === 'HNDIIFT' && examDetails.department === 'AIT') {
             const validCourse = rawData[0].HND2_AIT_CC.find( (cc) => cc.value === examDetails.course_code);
             if(validCourse) {
-                submitScheduleExam(examId, ampm, status)
-                return;
+                submitScheduleExam(examId, ampm, status, examDate)
+                return true;
             }
             else if(!validCourse) {
                 alert('This course does not assigned to the is level');
@@ -193,8 +189,8 @@ export const AdminPage = () => {
         else if( (examDetails.class_level === 'NDIFT' && examDetails.department === 'COM') || (examDetails.class_level === 'NDIPT' && examDetails.department === 'COM') ) {
             const validCourse = rawData[0].ND1_COM_CC.find( (cc) => cc.value === examDetails.course_code);
             if(validCourse) {
-                submitScheduleExam(examId, ampm, status)
-                return;
+                submitScheduleExam(examId, ampm, status, examDate)
+                return true;
             }
             else if(!validCourse) {
                 alert('This course does not assigned to the is level');
@@ -204,25 +200,30 @@ export const AdminPage = () => {
         else if( (examDetails.class_level === 'NDIIFT' && examDetails.department === 'COM') || (examDetails.class_level === 'NDIIPT' && examDetails.department === 'COM') ) {
             const validCourse = rawData[0].ND2_COM_CC.find( (cc) => cc.value === examDetails.course_code);
             if(validCourse) {
-                submitScheduleExam(examId, ampm, status)
-                return;
+                submitScheduleExam(examId, ampm, status, examDate)
+                return true;
             }
             else if(!validCourse) {
                 alert('This course does not assigned to the is level');
                 return;
             }
         }
-        
+
+        // handle conflict function
+        else if(handleConflict()) {
+            return;
+        }
     }
 
-    const submitScheduleExam = (examId, ampm, status) => {
+    // Function to submit the sheduled exam
+    const submitScheduleExam = (examId, ampm, status, examDate) => {
         const saveExam = {
             exam_id: examId,
             course_title: examDetails.course_title,
             course_code: examDetails.course_code,
             class_level: examDetails.class_level,
             department: examDetails.department,
-            exam_date: examDetails.exam_date,
+            exam_date: examDate,
             venue: examDetails.venue,
             duration: examDetails.duration,
             start_time: ampm,
@@ -254,38 +255,40 @@ export const AdminPage = () => {
                 additional_notes: ''
             }
         )
-
         alert('Exam scheduled successfully');
-         
     }
 
-    // handle conflict
-    // const handleConflict = () => {
-    //     const examVenue = scheduleExamDetails.find( (examIdVenue) => examIdVenue.venue === examDetails.venue );
-    //     if(examVenue) {
-    //         alert('Sorry... there is VENUE conflict');
-    //         return;
-    //     }
-    // }
     const handleConflict = () => {
-        const conflict = scheduleExamDetails.find(exam => 
-            exam.venue === examDetails.venue && exam.exam_date === examDetails.exam_date && exam.start_time === examDetails.start_time
+        const conflict = scheduleExamDetails.find( (examIdVenue) => 
+            examIdVenue.venue === examDetails.venue
         );
-
-        if (conflict) {
+        if(conflict) {
             alert(`Venue conflict detected with ${conflict.course_code} on ${conflict.exam_date} at ${conflict.start_time}`);
             return true;
         }
-
-        const lecturerConflict = scheduleExamDetails.find(exam =>
-            exam.lecturer === examDetails.lecturer && exam.exam_date === examDetails.exam_date && exam.start_time === examDetails.start_time
-        );
-
-        if (lecturerConflict) {
-            alert(`Lecturer conflict detected for ${lecturerConflict.lecturer}`);
-            return true;
+        else {
+            alert('No conflict scheduled detected ')
         }
     }
+    // const handleConflict = () => {
+    //     const conflict = scheduleExamDetails.find(exam => 
+    //         exam.venue === examDetails.venue && exam.exam_date === examDetails.exam_date && exam.start_time === examDetails.start_time
+    //     );
+
+    //     if (conflict) {
+    //         alert(`Venue conflict detected with ${conflict.course_code} on ${conflict.exam_date} at ${conflict.start_time}`);
+    //         return true;
+    //     }
+
+    //     // const lecturerConflict = scheduleExamDetails.find(exam =>
+    //     //     exam.lecturer === examDetails.lecturer && exam.exam_date === examDetails.exam_date && exam.start_time === examDetails.start_time
+    //     // );
+
+    //     // if (lecturerConflict) {
+    //     //     alert(`Lecturer conflict detected for ${lecturerConflict.lecturer}`);
+    //     //     return true;
+    //     // }
+    // }
     
   return (
     <div className = "admin">
@@ -300,7 +303,7 @@ export const AdminPage = () => {
                     <span className = "header__plus-icon"><PlusIcon /></span>
                     Schedule Exam  
                 </button>
-                <Link to = "/" className = "header__logout" title = "Log Out" >
+                <Link to = "/" className = "header__logout" title = "Log Out">
                     <span className = "header__arrow-icon"><ArrowBigRightIcon /></span>
                 </Link>
             </div>

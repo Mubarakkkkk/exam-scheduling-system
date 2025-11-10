@@ -2,8 +2,10 @@ import { useState, useEffect } from 'react';
 import { EditIcon, DeleteIcon, SquareX, SaveIcon } from "lucide-react";
 
 import rawData from './ui/utils';
+import { formatTime, formatDate } from "../components/lib/utils";
 
 export const ListView = () => {
+
     const [getScheduleExam, setGetScheduleExam] = useState([]);
     const [hiddenVal, setHiddenVal] = useState('');
     const [modal, setModal] = useState(false);
@@ -20,7 +22,7 @@ export const ListView = () => {
       lecturer: '',
       additional_notes: '',
     });
-   
+
     // Load data from localStorage on component mount
     useEffect(() => {
       const data = JSON.parse(localStorage.getItem('schedule_exam')) ?? [];
@@ -31,6 +33,10 @@ export const ListView = () => {
     useEffect(() => {
       if (hiddenVal && getScheduleExam.length > 0) {
         const selectedExam = getScheduleExam.find(item => item.exam_id === hiddenVal);
+        const examDate = formatDate(selectedExam.exam_date);
+        //const today = formatDate(new Date());
+        const ampm = formatTime(selectedExam.start_time);
+
         if (selectedExam) {
           setExamDetails({
             exam_id: selectedExam.exam_id,
@@ -38,10 +44,10 @@ export const ListView = () => {
             course_code: selectedExam.course_code || '',
             class_level: selectedExam.class_level || '',
             department: selectedExam.department || '',
-            exam_date: selectedExam.exam_date || '',
+            exam_date: examDate || '',
             venue: selectedExam.venue || '',
             duration: selectedExam.duration || '',
-            start_time: selectedExam.start_time || '',
+            start_time: ampm || '',
             lecturer: selectedExam.lecturer || '',
             additional_notes: selectedExam.additional_notes || '',
             status: selectedExam.status
@@ -111,10 +117,9 @@ export const ListView = () => {
         localStorage.setItem('schedule_exam', JSON.stringify(updatedExams));
         setGetScheduleExam(updatedExams);
         
-        // If deleting the currently edited exam, reset the form
+        //If deleting the currently edited exam, reset the form
         if (examId === hiddenVal) {
           resetForm();
-          
         }
       }
     };
@@ -362,7 +367,7 @@ export const ListView = () => {
                     </div>
                     <div className = "update-existing-modal__btn-wrapper">
                         <div className = "update-existing-modal__btns">
-                          <button type = "button" className = "update-existing-modal__btn-conflict" >Conflict</button>
+                          {/* <button type = "button" className = "update-existing-modal__btn-conflict" >Conflict</button> */}
                           <button type = "button" className = "update-existing-modal__btn-cancel" onClick = { () => setModal(false) }>Cancel</button>
                           <button type = "submit" className = "update-existing-modal__btn-schedule">
                             <span 

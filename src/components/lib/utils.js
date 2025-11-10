@@ -5,13 +5,23 @@ export function cn(...inputs) {
   return twMerge(clsx(inputs));
 }
 
+// export function formatDate(dateString) {
+//   const date = new Date(dateString);
+//   return date.toLocaleDateString('en-US', {
+//     year: 'numeric',
+//     month: 'short',
+//     day: 'numeric'
+//   });
+// }
+
 export function formatDate(dateString) {
+  if(!dateString) return '';
   const date = new Date(dateString);
-  return date.toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric'
-  });
+  const day = String(date.getDate()).padStart(2, '0'); // Ensures two digits
+  const month = String(date.getMonth() + 1).padStart(2, '0'); // Months starts at 0
+  const year = date.getFullYear();
+
+  return `${day}-${month}-${year}`;
 }
 
 export function formatTime(timeString) {

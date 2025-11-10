@@ -12,6 +12,7 @@ export const Staff = () => {
   const [lecturerName, setlecturerName] = useState('');
   const [showRecord, setShowRecord] = useState(false);
   const [getScheduleExam, setGetScheduleExam] = useState([]);
+  const [theScheduledLecturer, setTheScheduledLecturer] = useState([])
   const [examDetails, setExamDetails] = useState({
     course_title: '',
     course_code: '',
@@ -37,21 +38,23 @@ export const Staff = () => {
   // Update examDetails when hiddenVal changes
   useEffect(() => {
     if (lecturerName && getScheduleExam.length > 0) {
-      const selectedExam = getScheduleExam.find(item => item.lecturer === lecturerName);
+      const selectedExam = getScheduleExam.filter(item => item.lecturer === lecturerName);
       if (selectedExam) {
-        setExamDetails({
-          course_title: selectedExam.course_title || '',
-          course_code: selectedExam.course_code || '',
-          class_level: selectedExam.class_level || '',
-          department: selectedExam.department || '',
-          exam_date: selectedExam.exam_date || '',
-          venue: selectedExam.venue || '',
-          duration: selectedExam.duration || '',
-          start_time: selectedExam.start_time || '',
-          lecturer: selectedExam.lecturer || '',
-          additional_notes: selectedExam.additional_notes || '',
-        });
-        setShowRecord(true); // Open modal when an exam is selected
+        setTheScheduledLecturer(selectedExam);
+        setShowRecord(true);
+        // setExamDetails({
+        //   course_title: selectedExam.course_title || '',
+        //   course_code: selectedExam.course_code || '',
+        //   class_level: selectedExam.class_level || '',
+        //   department: selectedExam.department || '',
+        //   exam_date: selectedExam.exam_date || '',
+        //   venue: selectedExam.venue || '',
+        //   duration: selectedExam.duration || '',
+        //   start_time: selectedExam.start_time || '',
+        //   lecturer: selectedExam.lecturer || '',
+        //   additional_notes: selectedExam.additional_notes || '',
+        // });
+        // Open modal when an exam is selected
       }
       else {
         setShowRecord(false)
@@ -86,7 +89,7 @@ export const Staff = () => {
             <div className = "staff__details">
               <label className = "staff__label">Staff Name</label>
               <select className = "staff__select" name="" id="" value = {lecturerName} onChange={handleChangeOfLecturerName}>
-              
+                <option value="" disabled>Supervision Staff Name</option>
                 {
                   rawData.length > 0 &&
                   rawData[0].lecturer.map( (lec) => (
@@ -113,16 +116,20 @@ export const Staff = () => {
                     <strong>Duration</strong>
                     <strong>Time</strong>
                   </div>
-                  <div className = "staff__row staff__row--data">
-                    <span>{examDetails.course_title}</span>
-                    <span>{examDetails.course_code}</span>
-                    <span>{examDetails.class_level}</span>
-                    <span>{examDetails.department}</span>
-                    <span>{examDetails.exam_date}</span>
-                    <span>{examDetails.venue}</span>
-                    <span>{examDetails.duration}</span>
-                    <span>{examDetails.start_time}</span>
-                  </div>
+                  {
+                    theScheduledLecturer.map(t => (
+                      <div key = {t.exam_date} className = "staff__row staff__row--data">
+                        <span>{t.course_title}</span>
+                        <span>{t.course_code}</span>
+                        <span>{t.class_level}</span>
+                        <span>{t.department}</span>
+                        <span>{t.exam_date}</span>
+                        <span>{t.venue}</span>
+                        <span>{t.duration}</span>
+                        <span>{t.start_time}</span>
+                      </div>
+                    ))
+                  }
                 </div>
               )
             }
